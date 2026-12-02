@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#13293d" stroke="#e8710a" stroke-width="3"/>
+  <!-- bus body -->
+  <rect x="11" y="18" width="34" height="24" rx="4" fill="#e6edf3"/>
+  <rect x="14" y="21" width="8" height="8" rx="1.5" fill="#1f4060"/>
+  <rect x="24" y="21" width="8" height="8" rx="1.5" fill="#1f4060"/>
+  <rect x="34" y="21" width="8" height="8" rx="1.5" fill="#1f4060"/>
+  <rect x="11" y="34" width="34" height="3" fill="#e8710a"/>
+  <circle cx="19" cy="44" r="4" fill="#13293d" stroke="#e6edf3" stroke-width="2"/>
+  <circle cx="37" cy="44" r="4" fill="#13293d" stroke="#e6edf3" stroke-width="2"/>
+  <!-- lightning bolt -->
+  <path d="M50 12 L41 31 H48 L44 50 L56 26 H49 L53 12 Z" fill="#e8710a" stroke="#13293d" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
