@@ -32,8 +32,16 @@ def _css() -> str:
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0');
 
-html, body, [class*="st-"], .stMarkdown, p, label, input, textarea {{
+html, body, .stApp, .stMarkdown, p, label, input, textarea, li, td, th {{
     font-family: 'Barlow', 'Segoe UI', sans-serif;
+}}
+/* keep Streamlit's icon font on icons (otherwise the icon NAME is shown as text) */
+[data-testid="stIconMaterial"], span[data-testid*="Icon"], .material-symbols-rounded,
+.stButton button span[data-testid="stIconMaterial"],
+.stFormSubmitButton button span[data-testid="stIconMaterial"],
+.stDownloadButton button span[data-testid="stIconMaterial"] {{
+    font-family: 'Material Symbols Rounded' !important;
+    text-transform: none !important; letter-spacing: normal !important;
 }}
 h1, h2, h3, h4, .ind-title {{
     font-family: 'Barlow Condensed', 'Segoe UI', sans-serif !important;
@@ -116,25 +124,31 @@ h1, h2, h3, h4, .ind-title {{
 /* ---------- tabs ---------- */
 .stTabs [data-baseweb="tab-list"] {{ gap: 4px; border-bottom: 2px solid {LINE}; }}
 .stTabs [data-baseweb="tab"] {{
-    background: #dde4eb; border-radius: 8px 8px 0 0; padding: 8px 16px;
+    background: #dde4eb; border-radius: 8px 8px 0 0; padding: 8px 16px; color: {NAVY};
+}}
+.stTabs [data-baseweb="tab"] p {{
     font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem;
-    text-transform: uppercase; letter-spacing: .4px; color: {NAVY};
+    text-transform: uppercase; letter-spacing: .4px;
 }}
 .stTabs [aria-selected="true"] {{ background: {NAVY} !important; color: #fff !important; }}
 .stTabs [aria-selected="true"] p {{ color: #fff !important; }}
 .stTabs [data-baseweb="tab-highlight"] {{ background: {ORANGE}; height: 3px; }}
 
 /* ---------- buttons ---------- */
-.stButton button, .stDownloadButton button, .stFormSubmitButton button {{
-    border-radius: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+.stButton button p, .stDownloadButton button p, .stFormSubmitButton button p {{
+    font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
     font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
 }}
+.stButton button, .stDownloadButton button, .stFormSubmitButton button {{ border-radius: 6px; }}
 .stButton button[kind="primary"], .stDownloadButton button[kind="primary"],
-.stFormSubmitButton button[kind="primary"] {{
+.stFormSubmitButton button[kind="primary"],
+.stFormSubmitButton button[kind="primaryFormSubmit"] {{
+    color: #fff !important;
     background: linear-gradient(180deg, #f2862a 0%, {ORANGE} 100%);
     border: 1px solid #c95f05; box-shadow: 0 3px 0 #b35404;
 }}
-.stButton button[kind="primary"]:active {{ transform: translateY(2px); box-shadow: 0 1px 0 #b35404; }}
+.stButton button[kind="primary"]:active,
+.stFormSubmitButton button[kind="primaryFormSubmit"]:active {{ transform: translateY(2px); box-shadow: 0 1px 0 #b35404; }}
 
 /* ---------- expanders, tables, alerts ---------- */
 [data-testid="stExpander"] details {{ background: {PANEL}; border: 1px solid {LINE};
