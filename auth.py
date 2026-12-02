@@ -96,7 +96,7 @@ def login_form():
             st.markdown("**:material/lock: Operator sign-in**")
             username = st.text_input("Username", placeholder="e.g. admin")
             password = st.text_input("Password", type="password")
-            ok = st.form_submit_button("Log in", type="primary", icon=":material:")
+            ok = st.form_submit_button("Log in", type="primary", icon=":material\login:")
         if ok:
             user = authenticate(username, password)
             if user:
